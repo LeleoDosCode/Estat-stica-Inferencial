@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste de Hipóteses — Calculadora Inferencial</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="cloud-layer">
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+</div>
+<div class="bubbles">
+  <div class="bub bub-1"></div>
+  <div class="bub bub-2"></div>
+  <div class="bub bub-3"></div>
+  <div class="bub bub-4"></div>
+  <div class="bub bub-5"></div>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-orb"></div>
+    <h1>Teste de <em>Hipóteses</em></h1>
+    <p class="header-sub">Calcula a estatística de teste, o P-Valor e emite o veredicto automaticamente.<br>Suporte a Teste Z (média e proporção) e Teste T, uni e bicaudais.</p>
+    <div class="badge-row">
+      <span class="badge">Estatística Inferencial 1.0</span>
+      <span class="badge">Opção 6</span>
+      <span class="badge">Prova P2 · Fatec</span>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <div class="step-lbl"><div class="step-lbl-num">1</div> Hipóteses</div>
+  <div class="glass card">
+    <div class="card-title">Defina H₀ e H₁</div>
+    <div class="card-desc">H₀ = hipótese nula (valor a testar) · H₁ = hipótese alternativa (o que se quer provar)</div>
+    <div class="ig two">
+      <div class="field">
+        <label>H₀ — Valor hipotético (μ₀ ou p₀)</label>
+        <input type="number" id="h0" step="any" placeholder="ex: 50">
+      </div>
+      <div class="field">
+        <label>Cauda do teste — H₁</label>
+        <select id="cauda">
+          <option value="bilateral">Bilateral — μ ≠ μ₀</option>
+          <option value="esquerda">Unilateral esquerda — μ &lt; μ₀</option>
+          <option value="direita">Unilateral direita — μ &gt; μ₀</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="step-lbl"><div class="step-lbl-num">2</div> Tipo de Estatística</div>
+  <div class="glass card">
+    <div class="card-title">Selecione o teste</div>
+    <div class="card-desc">Z quando σ é conhecido ou n ≥ 30 · T quando σ é desconhecido e n &lt; 30</div>
+    <div class="radio-list">
+      <label class="radio-item on" onclick="setTipo(this,'zm')">
+        <input type="radio" name="tp" checked>
+        <div class="rpip"></div>
+        <span class="rmain">Teste Z — Média</span>
+        <span class="rsub">σ conhecido ou n ≥ 30</span>
+      </label>
+      <label class="radio-item" onclick="setTipo(this,'tm')">
+        <input type="radio" name="tp">
+        <div class="rpip"></div>
+        <span class="rmain">Teste T — Média</span>
+        <span class="rsub">σ desconhecido, n &lt; 30</span>
+      </label>
+      <label class="radio-item" onclick="setTipo(this,'zp')">
+        <input type="radio" name="tp">
+        <div class="rpip"></div>
+        <span class="rmain">Teste Z — Proporção</span>
+        <span class="rsub">proporção amostral p̂</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="step-lbl"><div class="step-lbl-num">3</div> Dados Amostrais</div>
+  <div class="glass card">
+    <div class="card-title">Insira os dados</div>
+    <div class="card-desc" id="ddesc">Estatística Z para média com desvio padrão populacional.</div>
+
+    <div id="f-zm">
+      <div class="ig">
+        <div class="field"><label>x̄ — Média amostral</label><input type="number" id="xb" step="any" placeholder="ex: 52.4"></div>
+        <div class="field"><label>σ — Desvio padrão populacional</label><input type="number" id="sig" step="any" placeholder="ex: 8.0"></div>
+        <div class="field"><label>n — Tamanho da amostra</label><input type="number" id="nz" min="1" placeholder="ex: 36"></div>
+      </div>
+    </div>
+    <div id="f-tm" style="display:none">
+      <div class="ig">
+        <div class="field"><label>x̄ — Média amostral</label><input type="number" id="xbt" step="any" placeholder="ex: 52.4"></div>
+        <div class="field"><label>s — Desvio padrão amostral</label><input type="number" id="st" step="any" placeholder="ex: 6.2"></div>
+        <div class="field"><label>n — Tamanho da amostra</label><input type="number" id="nt" min="2" placeholder="ex: 15"></div>
+      </div>
+    </div>
+    <div id="f-zp" style="display:none">
+      <div class="ig two">
+        <div class="field"><label>p̂ — Proporção amostral (0 a 1)</label><input type="number" id="ph" step="0.001" min="0" max="1" placeholder="ex: 0.55"></div>
+        <div class="field"><label>n — Tamanho da amostra</label><input type="number" id="np" min="1" placeholder="ex: 100"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="step-lbl"><div class="step-lbl-num">4</div> Nível de Significância</div>
+  <div class="glass card">
+    <div class="card-title">Defina α</div>
+    <div class="card-desc">Probabilidade máxima tolerada de rejeitar H₀ sendo ela verdadeira (Erro Tipo I)</div>
+    <div class="ig" style="max-width:260px">
+      <div class="field">
+        <label>α</label>
+        <select id="alpha">
+          <option value="0.01">α = 0,01 · 1%</option>
+          <option value="0.05" selected>α = 0,05 · 5%</option>
+          <option value="0.10">α = 0,10 · 10%</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-run" onclick="run()">✦ Executar Teste</button>
+      <button class="btn btn-clr" onclick="clear_()">Limpar</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div class="rw" id="rw">
+    <div class="step-lbl"><div class="step-lbl-num">✓</div> Resultado</div>
+
+    <div class="verdict" id="verd">
+      <div class="v-tag">Decisão Estatística</div>
+      <div class="v-title" id="vtitle"></div>
+      <div class="v-desc"  id="vdesc"></div>
+    </div>
+
+    <div class="metrics" id="mets"></div>
+
+    <div class="curve-wrap glass">
+      <div class="clbl">Distribuição da Estatística — Região de rejeição destacada</div>
+      <div id="curv"></div>
+    </div>
+
+    <div class="glass steps-wrap">
+      <button class="stog" onclick="tog(this)">▶ Ver resolução passo a passo</button>
+      <div class="sbody" id="sb"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Calculadora Estatística Inferencial 1.0 · Teste de Hipóteses com P-Valor · Opção 6 · Prova P2 · Fatec</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

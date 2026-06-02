@@ -1,0 +1,74 @@
+================================================================================
+  CALCULADORA ESTATÍSTICA INFERENCIAL — OPÇÃO 6 · TESTE DE HIPÓTESES
+  Exemplo com Dados Públicos Reais
+================================================================================
+
+FONTE
+─────
+Instituto Brasileiro de Geografia e Estatística (IBGE)
+Pesquisa Nacional por Amostra de Domicílios Contínua — PNAD Contínua
+4º Trimestre de 2023
+Tabela: Rendimento médio habitual do trabalho principal
+
+Disponível em:
+https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html
+
+================================================================================
+
+CONTEXTO DO PROBLEMA
+─────────────────────
+O IBGE divulgou que a renda média habitual do trabalhador brasileiro
+no 4º trimestre de 2023 foi de R$ 3.006,00.
+
+Um pesquisador deseja verificar se trabalhadores de uma determinada
+região ganham significativamente MAIS do que essa média nacional.
+
+Para isso, ele coletou uma amostra de 40 trabalhadores dessa região
+e encontrou média de R$ 3.180,00, com desvio padrão de R$ 520,00.
+
+================================================================================
+
+FORMULAÇÃO DO TESTE
+────────────────────
+H₀: μ = 3006   (a média da região é igual à média nacional)
+H₁: μ > 3006   (a média da região é maior que a média nacional)
+
+Tipo de teste : Unilateral à direita
+Estatística   : Teste Z para média (n = 40 ≥ 30)
+Nível α       : 0,05 (5%)
+
+================================================================================
+
+DADOS PARA DIGITAR NA CALCULADORA
+───────────────────────────────────
+  Campo                        Valor
+  ─────────────────────────────────────
+  H₀ (valor hipotético)      : 3006
+  Cauda do teste             : Unilateral direita
+  Tipo de estatística        : Teste Z — Média
+  x̄  (média amostral)        : 3180
+  σ  (desvio padrão)         : 520
+  n  (tamanho da amostra)    : 40
+  α  (nível de significância): 0,05
+
+================================================================================
+
+RESULTADO ESPERADO
+───────────────────
+  Erro Padrão (SE)  = 520 / √40 = 520 / 6,3246 = 82,2671
+  Estatística Z     = (3180 − 3006) / 82,2671 = 174 / 82,2671 = 2,1154
+  P-Valor           = P(Z > 2,1154) ≈ 0,017194
+
+  Decisão: REJEITAR H₀
+  P-Valor (0,0172) < α (0,05)
+
+================================================================================
+
+INTERPRETAÇÃO
+──────────────
+Com 95% de confiança, os dados fornecem evidência estatística suficiente
+para afirmar que a renda média da região analisada é significativamente
+maior do que a média nacional de R$ 3.006,00 divulgada pelo IBGE na
+PNAD Contínua do 4º trimestre de 2023.
+
+================================================================================
